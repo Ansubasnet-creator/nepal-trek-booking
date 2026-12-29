@@ -1,4 +1,7 @@
 <x-guest-layout>
+    <h1 class="text-2xl font-semibold text-cyan-900">Create an account</h1>
+    <p class="mb-6 mt-1 text-gray-600">Join Nepal Trek to book your next trek.</p>
+
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
@@ -39,14 +42,14 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
+        <x-primary-button class="mt-6 w-full">
+            {{ __('Register') }}
+        </x-primary-button>
+
+        <div class="mt-4 text-center text-sm">
+            <a href="{{ route('login') }}" class="rounded-md py-2 font-medium text-cyan-800 underline hover:text-cyan-900 focus:outline-none focus:ring-2 focus:ring-cyan-700 focus:ring-offset-2">
                 {{ __('Already registered?') }}
             </a>
-
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
         </div>
     </form>
 </x-guest-layout>
