@@ -1,17 +1,36 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
-
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
-                </div>
-            </div>
+    {{-- Greeting on the left, mountain picture on the right (picture goes below on a phone) --}}
+    <section class="flex flex-col overflow-hidden rounded-3xl bg-sage-200 md:flex-row">
+        <div class="flex flex-col justify-center p-6 sm:p-10 md:w-1/2">
+            <h1 class="break-words text-3xl font-bold sm:text-4xl">Namaste, {{ Auth::user()->name }}</h1>
+            <p class="mt-2 text-lg text-sage-800">Good to see you at Nepal Trek.</p>
         </div>
+        <x-mountain-scene class="h-48 w-full bg-sage-100 md:h-64 md:w-1/2" />
+    </section>
+
+    <div class="mt-6 grid gap-6 lg:grid-cols-3">
+        <section class="rounded-3xl border border-sage-200 bg-white p-6 sm:p-8 lg:col-span-2">
+            <h2 class="text-xl font-bold">Your bookings</h2>
+            <div class="mt-4 rounded-2xl bg-sage-50 px-6 py-10 text-center">
+                <x-application-logo class="mx-auto" />
+                <p class="mt-4 text-lg font-semibold">No bookings yet</p>
+                <p class="mx-auto mt-1 max-w-sm text-sage-800">Treks are not open for booking at the moment. When they are, your trips will be listed here.</p>
+            </div>
+        </section>
+
+        <section class="min-w-0 rounded-3xl border border-sage-200 bg-white p-6 sm:p-8">
+            <h2 class="text-xl font-bold">Your account</h2>
+            <dl class="mt-4 space-y-3">
+                <div>
+                    <dt class="text-sm text-sage-700">Email</dt>
+                    <dd class="break-words font-medium">{{ Auth::user()->email }}</dd>
+                </div>
+                <div>
+                    <dt class="text-sm text-sage-700">Joined</dt>
+                    <dd class="font-medium">{{ Auth::user()->created_at->format('j F Y') }}</dd>
+                </div>
+            </dl>
+            <a href="{{ route('profile.edit') }}" class="mt-5 inline-block rounded-xl bg-sage-100 px-5 py-3 font-semibold text-sage-800 hover:bg-sage-200">Edit profile</a>
+        </section>
     </div>
 </x-app-layout>

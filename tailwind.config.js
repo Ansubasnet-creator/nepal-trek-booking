@@ -11,8 +11,24 @@ export default {
 
     theme: {
         extend: {
+            // Our own pastel green. Use it like any colour: bg-sage-100, text-sage-800
+            colors: {
+                sage: {
+                    50: '#F4F9F4',
+                    100: '#E6F2E7',
+                    200: '#CFE5D2',
+                    300: '#AFD3B6',
+                    400: '#86B892',
+                    500: '#5F9A70',
+                    600: '#467D58',
+                    700: '#386648',
+                    800: '#2C4F39',
+                    900: '#1F3829',
+                },
+            },
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                display: ['Bricolage Grotesque', 'Figtree', ...defaultTheme.fontFamily.sans],
             },
         },
     },
