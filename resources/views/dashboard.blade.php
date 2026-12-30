@@ -10,12 +10,27 @@
 
     <div class="mt-6 grid gap-6 lg:grid-cols-3">
         <section class="rounded-3xl border border-sage-200 bg-white p-6 sm:p-8 lg:col-span-2">
-            <h2 class="text-xl font-bold">Your bookings</h2>
-            <div class="mt-4 rounded-2xl bg-sage-50 px-6 py-10 text-center">
-                <x-application-logo class="mx-auto" />
-                <p class="mt-4 text-lg font-semibold">No bookings yet</p>
-                <p class="mx-auto mt-1 max-w-sm text-sage-800">Treks are not open for booking at the moment. When they are, your trips will be listed here.</p>
-            </div>
+            {{-- Each role sees its own box --}}
+            @can('book-treks')
+                <h2 class="text-xl font-bold">Your bookings</h2>
+                <div class="mt-4 rounded-2xl bg-sage-50 px-6 py-10 text-center">
+                    <x-application-logo class="mx-auto" />
+                    <p class="mt-4 text-lg font-semibold">No bookings yet</p>
+                    <p class="mx-auto mt-1 max-w-sm text-sage-800">Treks are not open for booking at the moment. When they are, your trips will be listed here.</p>
+                </div>
+            @endcan
+
+            @can('manage-treks')
+                <h2 class="text-xl font-bold">Your treks</h2>
+                <p class="mt-2 text-sage-800">This is where your agency's trek packages will live.</p>
+                <a href="{{ route('agency.treks') }}" class="mt-5 inline-block rounded-xl bg-sage-700 px-5 py-3 font-semibold text-white hover:bg-sage-800">Go to my treks</a>
+            @endcan
+
+            @can('manage-users')
+                <h2 class="text-xl font-bold">Users</h2>
+                <p class="mt-2 text-sage-800">See everyone who has an account and change their role.</p>
+                <a href="{{ route('admin.users.index') }}" class="mt-5 inline-block rounded-xl bg-sage-700 px-5 py-3 font-semibold text-white hover:bg-sage-800">Manage users</a>
+            @endcan
         </section>
 
         <section class="min-w-0 rounded-3xl border border-sage-200 bg-white p-6 sm:p-8">
@@ -24,6 +39,10 @@
                 <div>
                     <dt class="text-sm text-sage-700">Email</dt>
                     <dd class="break-words font-medium">{{ Auth::user()->email }}</dd>
+                </div>
+                <div>
+                    <dt class="text-sm text-sage-700">Role</dt>
+                    <dd class="font-medium">{{ ucfirst(Auth::user()->role) }}</dd>
                 </div>
                 <div>
                     <dt class="text-sm text-sage-700">Joined</dt>

@@ -7,8 +7,15 @@
                 <span class="font-display text-xl font-bold text-sage-900">Nepal Trek</span>
             </a>
 
-            <div class="hidden sm:block">
+            <div class="hidden gap-6 sm:flex">
                 <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">{{ __('Dashboard') }}</x-nav-link>
+                {{-- @can uses the same Gates as the routes, so people only see their own links --}}
+                @can('manage-treks')
+                    <x-nav-link :href="route('agency.treks')" :active="request()->routeIs('agency.*')">My treks</x-nav-link>
+                @endcan
+                @can('manage-users')
+                    <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.*')">Users</x-nav-link>
+                @endcan
             </div>
         </div>
 
@@ -50,6 +57,12 @@
         </div>
 
         <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">{{ __('Dashboard') }}</x-responsive-nav-link>
+        @can('manage-treks')
+            <x-responsive-nav-link :href="route('agency.treks')" :active="request()->routeIs('agency.*')">My treks</x-responsive-nav-link>
+        @endcan
+        @can('manage-users')
+            <x-responsive-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.*')">Users</x-responsive-nav-link>
+        @endcan
         <x-responsive-nav-link :href="route('profile.edit')" :active="request()->routeIs('profile.edit')">{{ __('Profile') }}</x-responsive-nav-link>
 
         <form method="POST" action="{{ route('logout') }}">

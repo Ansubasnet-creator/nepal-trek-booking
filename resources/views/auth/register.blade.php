@@ -5,6 +5,23 @@
     <form method="POST" action="{{ route('register') }}" class="space-y-5">
         @csrf
 
+        {{-- Traveller or agency. Admin is not a choice here --}}
+        <fieldset>
+            <legend class="font-medium text-sage-700">I am a</legend>
+            <div class="mt-1 grid grid-cols-2 gap-3">
+                @foreach (['traveller' => 'Book treks', 'agency' => 'List my treks'] as $role => $label)
+                    <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-sage-400 bg-white px-4 py-3 has-[:checked]:border-sage-700 has-[:checked]:bg-sage-100">
+                        <input type="radio" name="role" value="{{ $role }}" class="text-sage-700 focus:ring-sage-500" @checked(old('role', 'traveller') === $role)>
+                        <span>
+                            <span class="block font-semibold">{{ ucfirst($role) }}</span>
+                            <span class="block text-sm text-sage-800">{{ $label }}</span>
+                        </span>
+                    </label>
+                @endforeach
+            </div>
+            <x-input-error :messages="$errors->get('role')" class="mt-2" />
+        </fieldset>
+
         <div>
             <x-input-label for="name" :value="__('Name')" />
             <x-text-input id="name" class="mt-1 block w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
