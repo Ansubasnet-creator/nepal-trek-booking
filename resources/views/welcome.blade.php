@@ -1,3 +1,12 @@
+@php
+    // The three regions shown as cards. "peaks" is the mountain shape for that card
+    $regions = [
+        ['name' => 'Annapurna', 'text' => 'Terraced villages, rhododendron forest and the walk to Annapurna Base Camp.', 'sky' => '#DCEEF3', 'peaks' => 'M0 130 L55 75 L95 100 L160 35 L215 90 L260 60 L320 110 L400 70 V200 H0 Z'],
+        ['name' => 'Everest', 'text' => 'Sherpa villages, high monasteries and the trail to Everest Base Camp.', 'sky' => '#FBE9DA', 'peaks' => 'M0 140 L70 105 L120 118 L215 22 L300 112 L345 88 L400 125 V200 H0 Z'],
+        ['name' => 'Langtang', 'text' => 'A quiet valley of forest and yak pasture, north of Kathmandu.', 'sky' => '#F6F0D2', 'peaks' => 'M0 35 L60 70 L120 110 L195 138 L270 105 L330 60 L400 25 V200 H0 Z'],
+    ];
+@endphp
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,43 +15,51 @@
     <title>Nepal Trek Booking</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-green-50 text-gray-800">
-    <nav class="bg-white border-b border-green-100">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="{{ url('/') }}" class="font-bold text-lg text-emerald-800">Nepal Trek</a>
-            <div class="flex items-center gap-4">
-                @auth
-                    <a href="{{ route('dashboard') }}" class="hover:text-emerald-700">Dashboard</a>
+<body class="flex min-h-screen flex-col bg-sage-50 font-sans text-sage-900 antialiased">
+    <x-site-header />
+
+    {{-- On a laptop everything fits on one screen: the welcome area takes the space the cards leave --}}
+    <main class="flex flex-1 flex-col">
+        {{-- Big welcome area with the mountain picture behind the text --}}
+        <section class="relative overflow-hidden bg-sage-100 lg:flex-1">
+            <x-mountain-scene preserveAspectRatio="xMidYMax meet" class="absolute inset-x-0 bottom-0 h-[43vw] w-full sm:h-[25vw] lg:h-[70%] lg:min-h-[22vw]" />
+
+            <div class="relative mx-auto max-w-6xl px-4 pb-[38vw] pt-8 sm:px-6 sm:pb-[20vw] lg:pb-8 lg:pt-6">
+                <h1 class="max-w-md text-3xl font-bold leading-tight sm:text-4xl">Find your next trek <span class="whitespace-nowrap">in Nepal</span></h1>
+                <p class="mt-3 max-w-sm text-sage-800">From Annapurna to Everest and Langtang, start planning your walk in the Himalaya.</p>
+
+                @guest
+                    <a href="{{ route('register') }}" class="mt-5 inline-block rounded-xl bg-sage-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage-800">Create your account</a>
                 @else
-                    <a href="{{ route('login') }}" class="hover:text-emerald-700">Login</a>
-                    <a href="{{ route('register') }}" class="bg-emerald-700 text-white px-4 py-2 rounded-lg hover:bg-emerald-800">Register</a>
-                @endauth
+                    <a href="{{ route('dashboard') }}" class="mt-5 inline-block rounded-xl bg-sage-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage-800">Go to your dashboard</a>
+                @endguest
             </div>
-        </div>
-    </nav>
-    <main class="max-w-6xl mx-auto px-4">
-        <section class="bg-green-100 rounded-2xl text-center px-4 py-14 sm:py-20 mt-6">
-            <h1 class="text-3xl sm:text-5xl font-bold text-emerald-900">Find your next trek in Nepal</h1>
-            <p class="mt-4 text-emerald-800">Compare treks, check the weather and book online.</p>
-            @guest
-                <a href="{{ route('register') }}" class="inline-block mt-8 bg-emerald-700 text-white font-semibold px-6 py-3 rounded-lg hover:bg-emerald-800">Get started</a>
-            @endguest
         </section>
-        <h2 class="mt-12 text-2xl font-bold text-emerald-900">Popular regions</h2>
-        <section class="mt-6 mb-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <div class="bg-white p-6 rounded-2xl border border-green-100">
-                <h3 class="font-bold text-lg text-emerald-800">Annapurna</h3>
-                <p class="mt-2 text-gray-600">Mountain views, villages and Annapurna Base Camp.</p>
-            </div>
-            <div class="bg-white p-6 rounded-2xl border border-green-100">
-                <h3 class="font-bold text-lg text-emerald-800">Everest</h3>
-                <p class="mt-2 text-gray-600">Sherpa villages and the route to Everest Base Camp.</p>
-            </div>
-            <div class="bg-white p-6 rounded-2xl border border-green-100">
-                <h3 class="font-bold text-lg text-emerald-800">Langtang</h3>
-                <p class="mt-2 text-gray-600">A quieter valley trek north of Kathmandu.</p>
+
+        {{-- Region cards: 1 column on a phone, 3 columns from tablet size up --}}
+        <section class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-4">
+            <h2 class="text-2xl font-bold lg:text-xl">Three places to begin</h2>
+
+            <div class="mt-5 grid gap-5 lg:mt-3 md:grid-cols-3">
+                @foreach ($regions as $region)
+                    <article class="overflow-hidden rounded-2xl border border-sage-200 bg-white">
+                        <svg viewBox="0 0 400 200" preserveAspectRatio="none" class="h-36 w-full lg:h-[12vh]" style="background: {{ $region['sky'] }}" aria-hidden="true">
+                            <path d="{{ $region['peaks'] }}" fill="#AFD3B6" />
+                            <path d="M0 150 Q110 105 220 145 Q310 178 400 130 V200 H0 Z" fill="#86B892" />
+                            <path d="M0 180 Q130 140 250 172 Q320 190 400 160 V200 H0 Z" fill="#5F9A70" />
+                        </svg>
+                        <div class="p-5 lg:px-4 lg:py-3">
+                            <h3 class="text-lg font-bold lg:text-base">{{ $region['name'] }}</h3>
+                            <p class="mt-1 text-sm text-sage-800">{{ $region['text'] }}</p>
+                        </div>
+                    </article>
+                @endforeach
             </div>
         </section>
     </main>
+
+    <footer class="border-t border-sage-200 bg-sage-100 px-4 py-4 text-center text-sm lg:py-2 lg:text-xs text-sage-800">
+        Nepal Trek and Tour Booking System
+    </footer>
 </body>
 </html>
