@@ -29,6 +29,14 @@ class RoleTest extends TestCase
         $this->assertDatabaseHas('users', ['email' => 'test@example.com', 'role' => 'agency']);
     }
 
+    public function test_agency_link_on_the_homepage_picks_agency_on_the_form(): void
+    {
+        $this->get('/')->assertSee(route('register', ['role' => 'agency']));
+
+        $this->get('/register?role=agency')->assertSeeInOrder(['value="agency"', 'checked', 'Agency'], false);
+        $this->get('/register?role=admin')->assertDontSee('value="admin"', false);
+    }
+
     public function test_nobody_can_register_as_an_admin(): void
     {
         $this->register('admin')->assertSessionHasErrors('role');

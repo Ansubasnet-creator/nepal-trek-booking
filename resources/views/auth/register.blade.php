@@ -5,13 +5,13 @@
     <form method="POST" action="{{ route('register') }}" class="space-y-4">
         @csrf
 
-        {{-- Traveller or agency. Admin is not a choice here --}}
+        {{-- Traveller or agency. Admin is not a choice here. The homepage link ?role=agency picks agency first --}}
         <fieldset>
             <legend class="text-sm font-medium text-sage-700">I am a</legend>
             <div class="mt-1 grid grid-cols-2 gap-3">
                 @foreach (['traveller' => 'Book treks', 'agency' => 'List my treks'] as $role => $label)
                     <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-sage-400 bg-white px-4 py-2 has-[:checked]:border-sage-700 has-[:checked]:bg-sage-100">
-                        <input type="radio" name="role" value="{{ $role }}" class="text-sage-700 focus:ring-sage-500" @checked(old('role', 'traveller') === $role)>
+                        <input type="radio" name="role" value="{{ $role }}" class="text-sage-700 focus:ring-sage-500" @checked(old('role', request('role') === 'agency' ? 'agency' : 'traveller') === $role)>
                         <span>
                             <span class="block font-semibold">{{ ucfirst($role) }}</span>
                             <span class="block text-xs text-sage-800">{{ $label }}</span>
