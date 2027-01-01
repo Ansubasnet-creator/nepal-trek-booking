@@ -14,7 +14,10 @@
                     <x-nav-link :href="route('agency.treks')" :active="request()->routeIs('agency.*')">My treks</x-nav-link>
                 @endcan
                 @can('manage-users')
-                    <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.*')">Users</x-nav-link>
+                    <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">Users</x-nav-link>
+                @endcan
+                @can('manage-regions')
+                    <x-nav-link :href="route('admin.regions.index')" :active="request()->routeIs('admin.regions.*')">Regions</x-nav-link>
                 @endcan
             </div>
         </div>
@@ -61,7 +64,10 @@
             <x-responsive-nav-link :href="route('agency.treks')" :active="request()->routeIs('agency.*')">My treks</x-responsive-nav-link>
         @endcan
         @can('manage-users')
-            <x-responsive-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.*')">Users</x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">Users</x-responsive-nav-link>
+        @endcan
+        @can('manage-regions')
+            <x-responsive-nav-link :href="route('admin.regions.index')" :active="request()->routeIs('admin.regions.*')">Regions</x-responsive-nav-link>
         @endcan
         <x-responsive-nav-link :href="route('profile.edit')" :active="request()->routeIs('profile.edit')">{{ __('Profile') }}</x-responsive-nav-link>
 

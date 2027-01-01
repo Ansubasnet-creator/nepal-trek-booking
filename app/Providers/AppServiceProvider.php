@@ -25,5 +25,6 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('book-treks', fn (User $user) => $user->role === 'traveller');
         Gate::define('manage-treks', fn (User $user) => $user->role === 'agency');
         Gate::define('manage-users', fn (User $user) => $user->role === 'admin');
+        Gate::define('manage-regions', fn (User $user) => $user->role === 'admin');
     }
 }

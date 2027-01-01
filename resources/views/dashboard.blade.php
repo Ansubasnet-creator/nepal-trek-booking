@@ -31,6 +31,12 @@
                 <p class="mt-2 text-sage-800">See everyone who has an account and change their role.</p>
                 <a href="{{ route('admin.users.index') }}" class="mt-5 inline-block rounded-xl bg-sage-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage-800">Manage users</a>
             @endcan
+
+            @can('manage-regions')
+                <h2 class="mt-6 border-t border-sage-200 pt-5 text-lg font-bold">Regions</h2>
+                <p class="mt-2 text-sage-800">Add, edit or delete the regions that visitors see.</p>
+                <a href="{{ route('admin.regions.index') }}" class="mt-5 inline-block rounded-xl bg-sage-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage-800">Manage regions</a>
+            @endcan
         </section>
 
         <section class="min-w-0 rounded-2xl border border-sage-200 bg-white p-5 sm:p-6">

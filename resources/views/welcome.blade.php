@@ -1,12 +1,3 @@
-@php
-    // The three regions shown as cards. "facts" is the height and usual length of the trek, "peaks" is the mountain shape for that card
-    $regions = [
-        ['name' => 'Annapurna', 'text' => 'Terraced villages, rhododendron forest and the walk to Annapurna Base Camp.', 'facts' => 'Base camp 4,130 m · 7 to 10 days', 'sky' => '#DCEEF3', 'peaks' => 'M0 130 L55 75 L95 100 L160 35 L215 90 L260 60 L320 110 L400 70 V200 H0 Z'],
-        ['name' => 'Everest', 'text' => 'Sherpa villages, high monasteries and the trail to Everest Base Camp.', 'facts' => 'Base camp 5,364 m · 11 to 14 days', 'sky' => '#FBE9DA', 'peaks' => 'M0 140 L70 105 L120 118 L215 22 L300 112 L345 88 L400 125 V200 H0 Z'],
-        ['name' => 'Langtang', 'text' => 'A quiet valley of forest and yak pasture, north of Kathmandu.', 'facts' => 'Kyanjin Gompa 3,870 m · 7 to 8 days', 'sky' => '#F6F0D2', 'peaks' => 'M0 35 L60 70 L120 110 L195 138 L270 105 L330 60 L400 25 V200 H0 Z'],
-    ];
-@endphp
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,34 +32,33 @@
             </div>
         </section>
 
-        {{-- Region cards: 1 column on a phone, 3 columns from tablet size up --}}
+        {{-- The first 3 regions from the database: 1 column on a phone, 3 columns from tablet size up --}}
         <section class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-4">
             <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                <h2 class="text-2xl font-bold lg:text-xl">Three places to begin</h2>
-                <p class="text-sm text-sage-800">Best months: March to May, and September to November</p>
+                <h2 class="text-2xl font-bold lg:text-xl">Places to begin</h2>
+                <p class="text-sm text-sage-800">
+                    Best months: March to May, and September to November.
+                    <a href="{{ route('regions.index') }}" class="whitespace-nowrap font-semibold text-sage-700 underline hover:text-sage-900">See all regions</a>
+                </p>
             </div>
 
             <div class="mt-5 grid gap-5 lg:mt-3 md:grid-cols-3">
-                @foreach ($regions as $region)
-                    <article class="overflow-hidden rounded-2xl border border-sage-200 bg-white">
-                        <svg viewBox="0 0 400 200" preserveAspectRatio="none" class="h-36 w-full lg:h-[12vh]" style="background: {{ $region['sky'] }}" aria-hidden="true">
-                            <path d="{{ $region['peaks'] }}" fill="#AFD3B6" />
-                            <path d="M0 150 Q110 105 220 145 Q310 178 400 130 V200 H0 Z" fill="#86B892" />
-                            <path d="M0 180 Q130 140 250 172 Q320 190 400 160 V200 H0 Z" fill="#5F9A70" />
-                        </svg>
+                @forelse ($regions as $region)
+                    <a href="{{ route('regions.show', $region) }}" class="block overflow-hidden rounded-2xl border border-sage-200 bg-white hover:border-sage-500">
+                        <x-region-picture :region="$region" class="h-36 w-full lg:h-[12vh]" />
                         <div class="p-5 lg:px-4 lg:py-3">
-                            <h3 class="text-lg font-bold lg:text-base">{{ $region['name'] }}</h3>
-                            <p class="mt-1 text-sm text-sage-800">{{ $region['text'] }}</p>
-                            <p class="mt-2 text-sm font-semibold text-sage-700 lg:mt-1">{{ $region['facts'] }}</p>
+                            <h3 class="truncate text-lg font-bold lg:text-base">{{ $region->name }}</h3>
+                            <p class="mt-1 line-clamp-2 break-words text-sm text-sage-800">{{ $region->description }}</p>
+                            <p class="mt-2 truncate text-sm font-semibold text-sage-700 lg:mt-1">{{ $region->facts() }}</p>
                         </div>
-                    </article>
-                @endforeach
+                    </a>
+                @empty
+                    <p class="text-sage-800">Regions are coming soon.</p>
+                @endforelse
             </div>
         </section>
     </main>
 
-    <footer class="border-t border-sage-200 bg-sage-100 px-4 py-4 text-center text-sm lg:py-2 lg:text-xs text-sage-800">
-        &copy; {{ date('Y') }} Nepal Trek and Tour Booking System
-    </footer>
+    <x-site-footer />
 </body>
 </html>
