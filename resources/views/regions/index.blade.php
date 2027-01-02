@@ -1,6 +1,6 @@
 <x-site-layout title="Trekking regions">
     <h1 class="text-2xl font-bold">Trekking regions</h1>
-    <p class="mt-1 text-sage-800">Choose a region to read more about it.</p>
+    <p class="mt-1 text-sage-800">Choose a region to read more about it, or <a href="{{ route('treks.index') }}" class="font-semibold text-sage-700 underline hover:text-sage-900">see all treks</a>.</p>
 
     <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         @forelse ($regions as $region)

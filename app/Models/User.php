@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -19,6 +20,14 @@ class User extends Authenticatable
 
     // The three roles in the system
     public const ROLES = ['traveller', 'agency', 'admin'];
+
+    /**
+     * The treks this agency runs.
+     */
+    public function treks(): HasMany
+    {
+        return $this->hasMany(Trek::class);
+    }
 
     /**
      * Get the attributes that should be cast.

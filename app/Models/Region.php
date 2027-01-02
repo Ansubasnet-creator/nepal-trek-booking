@@ -6,12 +6,21 @@ use Database\Factories\RegionFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'description', 'main_stop', 'altitude', 'min_days', 'max_days'])]
 class Region extends Model
 {
     /** @use HasFactory<RegionFactory> */
     use HasFactory;
+
+    /**
+     * The treks in this region.
+     */
+    public function treks(): HasMany
+    {
+        return $this->hasMany(Trek::class);
+    }
 
     /**
      * The usual length of a trek, such as "7 to 10 days".

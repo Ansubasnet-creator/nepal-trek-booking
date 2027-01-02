@@ -16,14 +16,15 @@
                 <div class="mt-4 rounded-2xl bg-sage-50 px-6 py-6 text-center">
                     <x-application-logo class="mx-auto" />
                     <p class="mt-3 font-semibold">No bookings yet</p>
-                    <p class="mx-auto mt-1 max-w-sm text-sm text-sage-800">Treks are not open for booking at the moment. When they are, your trips will be listed here.</p>
+                    <p class="mx-auto mt-1 max-w-sm text-sm text-sage-800">You can look at treks now. Booking opens later, and your trips will be listed here.</p>
+                    <a href="{{ route('treks.index') }}" class="mt-4 inline-block rounded-xl bg-sage-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage-800">Find a trek</a>
                 </div>
             @endcan
 
             @can('manage-treks')
                 <h2 class="text-lg font-bold">Your treks</h2>
-                <p class="mt-2 text-sage-800">This is where your agency's trek packages will live.</p>
-                <a href="{{ route('agency.treks') }}" class="mt-5 inline-block rounded-xl bg-sage-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage-800">Go to my treks</a>
+                <p class="mt-2 text-sage-800">Add, edit or delete the treks that visitors see.</p>
+                <a href="{{ route('agency.treks.index') }}" class="mt-5 inline-block rounded-xl bg-sage-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage-800">Go to my treks</a>
             @endcan
 
             @can('manage-users')

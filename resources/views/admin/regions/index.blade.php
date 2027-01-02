@@ -13,6 +13,8 @@
         <p role="status" class="mb-4 break-words rounded-xl bg-sage-200 px-5 py-3 font-medium">{{ session('status') }}</p>
     @endif
 
+    <x-input-error :messages="$errors->get('region')" class="mb-4" />
+
     <ul class="divide-y divide-sage-200 rounded-2xl border border-sage-200 bg-white">
         @forelse ($regions as $region)
             <li class="flex flex-col gap-3 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">

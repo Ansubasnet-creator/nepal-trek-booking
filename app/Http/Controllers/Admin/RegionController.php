@@ -58,10 +58,16 @@ class RegionController extends Controller
     }
 
     /**
-     * Delete a region.
+     * Delete a region, but only if no agency has a trek there.
      */
     public function destroy(Region $region): RedirectResponse
     {
+        if ($region->treks()->exists()) {
+            return back()->withErrors([
+                'region' => "{$region->name} still has treks, so it can't be deleted.",
+            ]);
+        }
+
         $region->delete();
 
         return redirect()->route('admin.regions.index')->with('status', "{$region->name} was deleted.");

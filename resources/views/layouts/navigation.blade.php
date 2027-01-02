@@ -11,7 +11,7 @@
                 <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">{{ __('Dashboard') }}</x-nav-link>
                 {{-- @can uses the same Gates as the routes, so people only see their own links --}}
                 @can('manage-treks')
-                    <x-nav-link :href="route('agency.treks')" :active="request()->routeIs('agency.*')">My treks</x-nav-link>
+                    <x-nav-link :href="route('agency.treks.index')" :active="request()->routeIs('agency.*')">My treks</x-nav-link>
                 @endcan
                 @can('manage-users')
                     <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">Users</x-nav-link>
@@ -61,7 +61,7 @@
 
         <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">{{ __('Dashboard') }}</x-responsive-nav-link>
         @can('manage-treks')
-            <x-responsive-nav-link :href="route('agency.treks')" :active="request()->routeIs('agency.*')">My treks</x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('agency.treks.index')" :active="request()->routeIs('agency.*')">My treks</x-responsive-nav-link>
         @endcan
         @can('manage-users')
             <x-responsive-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">Users</x-responsive-nav-link>

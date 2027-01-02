@@ -2,14 +2,18 @@
 
 use App\Http\Controllers\Admin\RegionController as AdminRegionController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Agency\TrekController as AgencyTrekController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegionController;
+use App\Http\Controllers\TrekController;
 use Illuminate\Support\Facades\Route;
 
 // Everyone can see these, also without an account
 Route::get('/', [RegionController::class, 'home']);
 Route::get('/regions', [RegionController::class, 'index'])->name('regions.index');
 Route::get('/regions/{region}', [RegionController::class, 'show'])->name('regions.show');
+Route::get('/treks', [TrekController::class, 'index'])->name('treks.index');
+Route::get('/treks/{trek}', [TrekController::class, 'show'])->name('treks.show');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -22,8 +26,8 @@ Route::middleware('auth')->group(function () {
 });
 
 // Agency only: the "can" middleware checks the Gate and shows a 403 page to everyone else
-Route::middleware(['auth', 'can:manage-treks'])->group(function () {
-    Route::view('/agency/treks', 'agency.treks')->name('agency.treks');
+Route::middleware(['auth', 'can:manage-treks'])->prefix('agency')->name('agency.')->group(function () {
+    Route::resource('treks', AgencyTrekController::class)->except('show');
 });
 
 // Admin only

@@ -8,6 +8,7 @@
 
         <nav class="flex items-center gap-1 text-sm font-semibold sm:gap-2">
             <a href="{{ route('regions.index') }}" class="hidden rounded-xl px-4 py-2.5 text-sage-800 hover:bg-sage-100 sm:block">Regions</a>
+            <a href="{{ route('treks.index') }}" class="hidden rounded-xl px-4 py-2.5 text-sage-800 hover:bg-sage-100 sm:block">Treks</a>
             @auth
                 <a href="{{ route('dashboard') }}" class="rounded-xl bg-sage-700 px-4 py-2.5 text-white hover:bg-sage-800">Dashboard</a>
             @else

@@ -28,10 +28,13 @@ class RegionController extends Controller
     }
 
     /**
-     * Show one region.
+     * Show one region with its 3 newest treks.
      */
     public function show(Region $region): View
     {
-        return view('regions.show', ['region' => $region]);
+        return view('regions.show', [
+            'region' => $region,
+            'treks' => $region->treks()->with('region')->latest('id')->take(3)->get(),
+        ]);
     }
 }

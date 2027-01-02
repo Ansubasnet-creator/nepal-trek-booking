@@ -24,4 +24,19 @@
             </dl>
         </div>
     </article>
+
+    <div class="mt-8 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="break-words text-xl font-bold">Treks in {{ $region->name }}</h2>
+        @if ($treks->isNotEmpty())
+            <a href="{{ route('treks.index', ['region' => $region->id]) }}" class="text-sm font-semibold text-sage-700 underline hover:text-sage-900">See all</a>
+        @endif
+    </div>
+
+    <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        @forelse ($treks as $trek)
+            <x-trek-card :trek="$trek" />
+        @empty
+            <p class="text-sage-800 sm:col-span-2 lg:col-span-3">No agency has added a trek here yet.</p>
+        @endforelse
+    </div>
 </x-site-layout>
